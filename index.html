@@ -46,22 +46,24 @@
             z-index: -1;
         }
 
-        /* 倒计时盒子固定在右下角 */
+        /* 移动端自适应核心 */
         .countdown-box {
             position: fixed;
-            right: 30px;
-            bottom: 30px;
-            background: rgba(0, 0, 0, 0); /* 变透：从 0.5 → 0.25 */
-            padding: 30px 40px;
+            right: 20px;
+            bottom: 20px;
+            background: rgba(0, 0, 0, 0);
+            padding: 20px;
             border-radius: 20px;
-            backdrop-filter: blur(2px);    /* 模糊稍微加强，更柔 */
-            min-width: 450px
+            backdrop-filter: blur(2px);
+            width: 90%;
+            max-width: 450px;
+            min-width: auto;
         }
 
         /* 标题渐变 */
         .title {
-            font-size: 32px;
-            margin-bottom: 20px;
+            font-size: clamp(24px, 5vw, 32px);
+            margin-bottom: 15px;
             letter-spacing: 2px;
             background: linear-gradient(90deg, #DAA000 0%, #000DAA 100%);
             -webkit-background-clip: text;
@@ -71,18 +73,19 @@
 
         .time-box {
             display: flex;
-            gap: 20px;
+            gap: clamp(10px, 3vw, 20px);
             justify-content: center;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
         }
 
         .time-item {
-            min-width: 80px;
+            min-width: clamp(60px, 15vw, 80px);
         }
 
         /* 倒计时数字渐变 */
         .time-number {
-            font-size: 46px;
+            font-size: clamp(36px, 8vw, 46px);
             font-weight: bold;
             background: linear-gradient(90deg, #DAA000 0%, #000DAA 100%);
             -webkit-background-clip: text;
@@ -92,7 +95,7 @@
 
         /* 时间文字（天时分秒） */
        .time-text {
-            font-size: 16px;
+            font-size: clamp(14px, 3.5vw, 16px);
             margin-top: 5px;
             background: linear-gradient(90deg, #DAA000 0%, #000DAA 100%);
             -webkit-background-clip: text;
@@ -103,7 +106,7 @@
 
         /* 祝福语渐变 */
         .birthday-text {
-            font-size: 30px;
+            font-size: clamp(24px, 6vw, 30px);
             font-weight: bold;
             display: none;
             line-height: 1.8;
